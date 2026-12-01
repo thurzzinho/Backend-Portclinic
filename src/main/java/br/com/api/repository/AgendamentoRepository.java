@@ -8,11 +8,11 @@ import java.time.LocalDate;
 
 @Repository
 public interface AgendamentoRepository extends JpaRepository<Agendamento, Long> {
-    // existe no banco algum agendamento para este profissional, nesta data, horário e com status 'AGENDADO' ?"
-    boolean existsByProfissionalIdAndDataAndHorarioAndStatus(
+    // existe no banco algum agendamento para este Profissional, nesta data, horário e com status 'AGENDADO' ?"
+    boolean existsByProfissionalIdAndDataAndHoraAndStatus(
             Long profissionalId,
             LocalDate data,
-            String horario,
+            String hora,
             String status
     );
 }

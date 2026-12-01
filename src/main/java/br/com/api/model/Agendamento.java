@@ -10,21 +10,36 @@ public class Agendamento {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Long profissionalId;
-    private Long pacienteId;
+
+    // Muitos agendamentos para um paciente. No banco vira a coluna paciente_id.
+    // No JSON vai o objeto paciente inteiro, que é o que o front usa para mostrar o nome.
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "paciente_id")
+    private Paciente paciente;
+
+    // Muitos agendamentos para um profissional. No banco vira a coluna profissional_id.
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "profissional_id")
+    private Profissional profissional;
+
+    @Column(nullable = false)
     private LocalDate data;
-    private String horario;
-    private String status;
+
+    @Column(nullable = false)
+    private String hora; // formato "HH:mm", ex.: "08:00"
+
+    @Column(nullable = false)
+    private String status; // AGENDADO ou CANCELADO
 
     public Agendamento() {
     }
 
-    public Agendamento(Long id, Long profissionalId, Long pacienteid, LocalDate data, String horario, String status) {
+    public Agendamento(Long id, Paciente paciente, Profissional profissional, LocalDate data, String hora, String status) {
         this.id = id;
-        this.profissionalId = profissionalId;
-        this.pacienteId = pacienteid;
+        this.paciente = paciente;
+        this.profissional = profissional;
         this.data = data;
-        this.horario = horario;
+        this.hora = hora;
         this.status = status;
     }
 
@@ -36,20 +51,20 @@ public class Agendamento {
         this.id = id;
     }
 
-    public Long getProfissionalId() {
-        return profissionalId;
+    public Paciente getPaciente() {
+        return paciente;
     }
 
-    public void setProfissionalId(Long profissionalId) {
-        this.profissionalId = profissionalId;
+    public void setPaciente(Paciente paciente) {
+        this.paciente = paciente;
     }
 
-    public Long getPacienteId() {
-        return pacienteId;
+    public Profissional getProfissional() {
+        return profissional;
     }
 
-    public void setPacienteId(Long pacienteId) {
-        this.pacienteId = pacienteId;
+    public void setProfissional(Profissional profissional) {
+        this.profissional = profissional;
     }
 
     public LocalDate getData() {
@@ -60,12 +75,12 @@ public class Agendamento {
         this.data = data;
     }
 
-    public String getHorario() {
-        return horario;
+    public String getHora() {
+        return hora;
     }
 
-    public void setHorario(String horario) {
-        this.horario = horario;
+    public void setHora(String hora) {
+        this.hora = hora;
     }
 
     public String getStatus() {
